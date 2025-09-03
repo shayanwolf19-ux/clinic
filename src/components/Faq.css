@@ -1,0 +1,148 @@
+/* FAQ Section */
+.faq-section {
+  padding: 70px 20px;
+  background-image: url("/public/faqcss.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.faq-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.3fr; /* Make right side bigger for image */
+  gap: 40px;
+}
+
+/* LEFT SIDE - Text Content */
+.faq-left {
+  order: 1; /* Keep text on left */
+}
+
+.section-head {
+  margin-bottom: 40px;
+}
+
+.section-head .title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0f2862;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.section-head p {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Accordion Styling */
+.dz-accordion {
+  border: none;
+}
+
+.accordion-item {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.accordion-item:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.accordion-item.active {
+  border-color: #93363a;
+}
+
+.accordion-header {
+  margin: 0;
+}
+
+.accordion-button {
+  width: 100%;
+  padding: 20px 25px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.accordion-button::after {
+  content: '+';
+  position: absolute;
+  right: 25px;
+  font-size: 20px;
+  font-weight: 300;
+  color: #93363a;
+  transition: transform 0.3s ease;
+}
+
+.accordion-button:not(.collapsed)::after {
+  content: '−';
+  transform: rotate(180deg);
+}
+
+.accordion-button:hover {
+  color: #93363a;
+}
+
+.accordion-collapse {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.accordion-collapse.show {
+  max-height: 200px;
+}
+
+.accordion-body {
+  padding: 0 25px 25px 25px;
+  color: #666;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* RIGHT SIDE - Big Image */
+.faq-right {
+  order: 2; /* Keep image on right */
+  position: relative;
+}
+
+.content-media {
+  position: relative;
+  width: 80%;
+  height: 500px; /* Make image even bigger */
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0px 0px rgba(0, 0, 0, 0.15);
+}
+
+.dz-media {
+  width: 100%;
+  height: 100%;
+}
+
+.dz-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.dz-media img:hover {
+  transform: scale(1.02);
+}
+

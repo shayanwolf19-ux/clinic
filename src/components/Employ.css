@@ -1,0 +1,177 @@
+/* src/components/employ.css */
+
+.employ-section {
+  padding: 60px 20px;
+  background: #fff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #222;
+}
+
+.view-all-btn {
+  display: inline-block;
+  padding: 10px 18px;
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.3s ease;
+}
+
+.view-all-btn:hover {
+  background: #084298;
+}
+
+/* --- Cards in one line --- */
+.cards-container {
+  display: flex;
+  gap: 25px;
+  justify-content: flex-start;
+  flex-wrap: nowrap;        /* stay in one row */
+  overflow-x: auto;         /* horizontal scroll if needed */
+  padding-bottom: 10px;
+}
+
+.cards-container::-webkit-scrollbar {
+  height: 6px;
+}
+.cards-container::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+/* Card */
+.card {
+  flex: 0 0 260px;          /* fixed width */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card-img {
+  position: relative;
+}
+
+.card-img img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+}
+
+.card .appointment-btn {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #007bff;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 25px;
+  font-size: 14px;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.card:hover .appointment-btn {
+  opacity: 1;
+  visibility: visible;
+  bottom: 40px;
+}
+
+.appointment-btn:hover {
+  background: #084298;
+}
+
+.card-content {
+  padding: 18px;
+  text-align: left;
+  position: relative;
+}
+
+.card-content h3 {
+  margin: 0 0 5px;
+  font-size: 1.2rem;
+}
+
+.card-content h3 a {
+  text-decoration: none;
+  color: #222;
+}
+
+.card-content span {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.detail-btn {
+  position: absolute;
+  right: 18px;
+  top: 22px;
+  color: #0d6efd;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+/* --- Socials --- */
+.card-content .dz-social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+  list-style: none;
+  padding: 0;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.dz-social li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  color: #333;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.dz-social li a:hover {
+  background: #007bff;
+  color: #fff;
+}
+
+.card-content h3:hover ~ .dz-social,
+.card-content .detail-btn:hover ~ .dz-social {
+  opacity: 1;
+  max-height: 60px;
+}

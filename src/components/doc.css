@@ -1,0 +1,186 @@
+/* ===================== MAIN LAYOUT ===================== */
+.doc-layout {
+  display: flex;
+  min-height: 100vh; /* full screen height */
+}
+
+/* Left Content (text, cards) */
+.doc-content-side {
+  flex: 1;
+  padding: 60px 8%;
+  display: flex;
+  align-items: center;
+  background: #fff; /* keep clean background for text */
+}
+
+/* Right Side - Background Image Full Size */
+.doc-image-side {
+  flex: 1;
+  background: url("/public/2Dpage2.pic01.jpg") no-repeat center center / cover;
+  position: relative;
+}
+
+/* ===================== FLOATING VIDEO SUPPORT CARD ===================== */
+.video-support-card {
+  position: absolute;
+  top: 10%;
+  left: 40px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 16px;
+  width: 240px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  animation: float 6s ease-in-out infinite;
+}
+
+.video-support-card .widget-content {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #0077ff;
+}
+
+.video-support-card .video-img {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+/* ===================== CALL WIDGET ===================== */
+.call-widget {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0,0,0,0.1); /* separates from video */
+}
+
+.call-widget button {
+  background: rgba(255,255,255,0.85);
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+.call-widget button:hover {
+  background: #25d366; /* WhatsApp green */
+  color: #fff;
+  transform: scale(1.15);
+}
+
+.call-widget button.active {
+  background: #25d366;
+  color: #fff;
+}
+
+/* ===================== TIMING CARD ===================== */
+.timing-card {
+  position: absolute;
+  bottom: 10%;
+  right: -40px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 20px;
+  width: 230px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  animation: float 8s ease-in-out infinite;
+}
+
+.timing-title {
+  color: #0077ff;
+  margin-bottom: 10px;
+}
+
+.timing-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.timing-card li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin: 4px 0;
+}
+
+/* ===================== GLASS CONTENT CARD ===================== */
+.doc-content-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.doc-glass-card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(14px);
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.card-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #222;
+}
+
+.card-subtitle {
+  margin-bottom: 1.5rem;
+  color: #444;
+}
+
+.facility-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .6rem 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.facility-list li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.facility-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #0077ff;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn {
+  padding: 12px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: #0077ff;
+  color: white;
+  margin-right: 12px;
+}
+
+.secondary-btn {
+  background: #eee;
+  color: #333;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* ===================== FLOAT ANIMATION ===================== */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}

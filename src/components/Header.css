@@ -1,0 +1,260 @@
+/* Slim Professional Header */
+.header {
+  background: rgba(15, 40, 98, 0.95);
+  border-bottom: 2px solid #93363a;
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  
+  padding: 10px 24px; /* Slightly more padding for better logo spacing */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+/* Header Container */
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 70px; /* Better height for the logo */
+  padding: 0 10px; /* Add some inner padding */
+}
+
+/* Logo */
+.logo {
+  height: 100px !important; /* Good size for visibility */
+  width: auto;
+  margin: 0;
+  transition: all 0.3s ease;
+  filter: brightness(1.1); /* Make it slightly brighter */
+  object-fit: contain; /* Maintain aspect ratio */
+}
+
+.logo:hover {
+  transform: scale(1.08);
+  filter: brightness(1.2) drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+/* Navigation */
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav-links li a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-links li a:hover {
+  color: #ffffff;
+  background: rgba(147, 54, 58, 0.2);
+}
+
+/* Dropdowns */
+.has-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(147, 54, 58, 0.2);
+  list-style: none;
+  padding: 6px 0;
+  margin: 0;
+  width: 180px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  margin-top: 4px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 8px 14px;
+  color: #333;
+  font-size: 13px;
+  border-radius: 0;
+  background: none;
+}
+
+.dropdown-menu li a:hover {
+  background: rgba(147, 54, 58, 0.1);
+  color: #93363a;
+}
+
+/* Right Section */
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.appointment-btn {
+  background: #93363a;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  border: 2px solid #93363a;
+}
+
+.appointment-btn:hover {
+  background: transparent;
+  color: #93363a;
+}
+
+/* Right Dropdown */
+.dropdown-right {
+  position: relative;
+}
+
+.dropdown-toggle {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #ffffff;
+  padding: 6px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.dropdown-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #93363a;
+}
+
+.dropdown-menu-right {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(147, 54, 58, 0.2);
+  list-style: none;
+  padding: 6px 0;
+  margin: 0;
+  display: none;
+  flex-direction: column;
+  width: 140px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  margin-top: 4px;
+  animation: fadeIn 0.2s ease;
+}
+
+.dropdown-menu-right.show {
+  display: flex;
+}
+
+.dropdown-menu-right li a {
+  text-decoration: none;
+  color: #333;
+  padding: 8px 14px;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu-right li a:hover {
+  background: rgba(147, 54, 58, 0.1);
+  color: #93363a;
+}
+
+/* Scroll Effect */
+.header.scrolled {
+  background: rgba(15, 40, 98, 0.98);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 8px 24px;
+}
+
+.header.scrolled .header-container {
+  height: 60px; /* Slightly smaller when scrolled */
+}
+
+.header.scrolled .logo {
+  height: 42px; /* Smaller logo when scrolled */
+  filter: brightness(1.0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .header {
+    padding: 8px 16px;
+  }
+  
+  .header-container {
+    height: 45px;
+  }
+  
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(15, 40, 98, 0.98);
+    backdrop-filter: blur(15px);
+    flex-direction: column;
+    padding: 12px;
+    gap: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    align-items: stretch;
+  }
+  
+  .nav-links.active {
+    display: flex;
+  }
+  
+  .nav-links li a {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left;
+  }
+  
+  .appointment-btn {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  
+  .logo {
+    height: 60px; /* Smaller on mobile */
+  }
+  
+  .dropdown-menu {
+    position: static;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+    border: none;
+    margin-left: 16px;
+    width: auto;
+    animation: none;
+  }
+}
