@@ -19,7 +19,7 @@ function Doc() {
           <div className="widget-content">Video Call Support</div>
           <div className="widget-media">
             <img
-              src="/public/doc 4.jpg"
+              src="public/dd.04.1.jpg"
               alt="Doctor Video"
               className="video-img"
             />
@@ -30,7 +30,7 @@ function Doc() {
             <button>📷</button>
             <button>💬</button>
             <button className="active">📞</button>
-            <button>🎤</button>
+            {/* <button>🎤</button> */}
             <button>🎥</button>
           </div>
         </div> 

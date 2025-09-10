@@ -1,5 +1,15 @@
 import React, { useState, useEffect } from "react";
-import { FaBars, FaTimes, FaUserCircle, FaPhoneAlt, FaEnvelope, FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
+import {
+  FaBars,
+  FaTimes,
+  FaUserCircle,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaFacebookF,
+  FaTwitter,
+  FaInstagram,
+  FaMapMarkerAlt,
+} from "react-icons/fa";
 import "./Header.css";
 
 function Header() {
@@ -9,22 +19,22 @@ function Header() {
 
   // Scroll shrink effect
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Lock body scroll when mobile menu open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "auto";
+  }, [menuOpen]);
 
   return (
     <>
       {/* ===== Top Bar ===== */}
       <div className="top-bar">
         <div className="top-bar-container">
-          <div className="contact-info">
-            <span><FaPhoneAlt /> +92 300 1234567</span>
-            <span><FaEnvelope /> info@yourclinic.com</span>
-          </div>
+         
           <div className="social-icons">
             <a href="#"><FaFacebookF /></a>
             <a href="#"><FaTwitter /></a>
@@ -38,25 +48,57 @@ function Header() {
         <div className="header-container">
           {/* Logo */}
           <a href="/" className="logo-link">
-            <img src="/logo.png" alt="Logo" className="logo" />
+            <img src="public/logoo ed.png" alt="Clinic Logo" className="logo" />
           </a>
 
           {/* Navigation */}
           <nav>
             <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
               <li><a href="/">Home</a></li>
+
+              {/* Services */}
               <li className="has-dropdown">
                 <a href="#">Services ▾</a>
                 <ul className="dropdown-menu">
-                  <li><a href="#">Consultation</a></li>
-                  <li><a href="#">Diagnostics</a></li>
-                  <li><a href="#">Therapy</a></li>
-                  <li><a href="#">Emergency Care</a></li>
+                  <li><a href="#">Services</a></li>
+                  <li><a href="#">Services Details</a></li>
                 </ul>
               </li>
-              <li><a href="#">Doctors</a></li>
-              <li><a href="#">Departments</a></li>
-              <li><a href="#">About</a></li>
+
+              {/* Team */}
+              <li className="has-dropdown">
+                <a href="#">Team ▾</a>
+                <ul className="dropdown-menu">
+                  <li><a href="#">Team</a></li>
+                  <li><a href="#">Team Details</a></li>
+                </ul>
+              </li>
+
+              {/* Blog */}
+              <li className="has-dropdown">
+                <a href="#">Blog ▾</a>
+                <ul className="dropdown-menu">
+                  <li><a href="#">Blog Grid</a></li>
+                  <li><a href="#">Blog Sidebar</a></li>
+                  <li><a href="#">Blog Details</a></li>
+                </ul>
+              </li>
+
+              {/* About Dropdown */}
+              <li className="has-dropdown">
+                <a href="#">About ▾</a>
+                <ul className="dropdown-menu">
+                  <li><a href="#">About Us</a></li>
+                  <li><a href="#">Appointment</a></li>
+                  <li><a href="#">Price Table</a></li>
+                  <li><a href="#">Patient Info</a></li>
+                  <li><a href="#">Testimonials</a></li>
+                  <li><a href="#">FAQs</a></li>
+                  <li><a href="#">Coming Soon</a></li>
+                  <li><a href="#">Under Construction</a></li>
+                </ul>
+              </li>
+
               <li><a href="#">Contact</a></li>
             </ul>
           </nav>
@@ -73,11 +115,7 @@ function Header() {
               >
                 <FaUserCircle />
               </button>
-              <ul
-                className={`dropdown-menu-right ${
-                  rightDropdownOpen ? "show" : ""
-                }`}
-              >
+              <ul className={`dropdown-menu-right ${rightDropdownOpen ? "show" : ""}`}>
                 <li><a href="#">Profile</a></li>
                 <li><a href="#">Settings</a></li>
                 <li><a href="#">Logout</a></li>
@@ -94,11 +132,30 @@ function Header() {
           </div>
         </div>
 
-        {/* Dark overlay for mobile */}
-        {menuOpen && <div className="overlay" onClick={() => setMenuOpen(false)} />}
+        {/* ===== Left Drawer for Mobile ===== */}
+        {menuOpen && (
+          <>
+            <div className="mobile-drawer">
+              <img src="/public/logoo.png" alt="Clinic Logo" className="drawer-logo" />
+              <p className="drawer-text">
+                ClinicMaster is a modern and responsive Bootstrap HTML template
+                designed for health and medical websites. Ideal for clinics,
+                hospitals, and healthcare professionals seeking a professional
+                online presence with an elegant and user-friendly design.
+              </p>
+              <div className="drawer-contact">
+                <p><FaMapMarkerAlt /> NUST, Kashmir Highway</p>
+                <p><FaEnvelope /> shayanwol19@gmail.com</p>
+                <p><FaPhoneAlt /> 0334-8582082</p>
+              </div>
+            </div>
+            <div className="overlay" onClick={() => setMenuOpen(false)} />
+          </>
+        )}
       </header>
     </>
   );
 }
 
 export default Header;
+ 

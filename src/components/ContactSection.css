@@ -21,13 +21,13 @@
 /* Small floating card */
 .contact-info {
   position: absolute;
-  bottom: 40px;
+  bottom: 25px;
   left: 40px;
   z-index: 2;
 
   width: 280px;
   background: linear-gradient(135deg, #0f62a3, #4fa3f7);
-  color: #fff;
+  color: #cb7c7c;
   padding: 20px 18px;
   border-radius: 18px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
@@ -114,4 +114,19 @@ a {
   background: #e6f0fa;
   transform: scale(1.05);
 }
- 
+ /* Folded card with dog-ear fold */
+.contact-info {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  transform: translateX(-50%);
+  background: #7d76f8c1;
+  width: 220px;
+  padding: 20px;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  height: px;
+
+  /* folded dog-ear look */
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}

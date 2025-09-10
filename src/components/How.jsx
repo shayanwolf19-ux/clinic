@@ -22,7 +22,7 @@ function How() {
           <div className="step">
             <FaClock className="step-icon" /> <span>Book Appointment</span>
           </div>
-          <div className="step">
+          <div className="step">  
             <FaStethoscope className="step-icon" /> <span>Conduct Checkup</span>
           </div>
           <div className="step">

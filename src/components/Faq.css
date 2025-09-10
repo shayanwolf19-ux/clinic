@@ -1,7 +1,7 @@
 /* FAQ Section */
 .faq-section {
   padding: 70px 20px;
-  background-image: url("/public/faqcss.jpg");
+  background-image: url("/b.dna.jpg"); /* ✅ from public folder */
   background-repeat: no-repeat;
   background-size: cover;
 }
@@ -11,13 +11,13 @@
   margin: 0 auto;
   display: grid;
   align-items: center;
-  grid-template-columns: 1fr 1.3fr; /* Make right side bigger for image */
+  grid-template-columns: 1fr 1.3fr; /* right side bigger */
   gap: 40px;
 }
 
-/* LEFT SIDE - Text Content */
+/* LEFT SIDE */
 .faq-left {
-  order: 1; /* Keep text on left */
+  order: 1;
 }
 
 .section-head {
@@ -38,7 +38,7 @@
   line-height: 1.6;
 }
 
-/* Accordion Styling */
+/* Accordion */
 .dz-accordion {
   border: none;
 }
@@ -98,33 +98,35 @@
   color: #93363a;
 }
 
+/* Smooth open/close */
 .accordion-collapse {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.3s ease;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  padding: 0 25px;
 }
 
 .accordion-collapse.show {
-  max-height: 200px;
+  max-height: 500px; /* large enough */
+  padding: 15px 25px 25px 25px;
 }
 
 .accordion-body {
-  padding: 0 25px 25px 25px;
   color: #666;
   line-height: 1.6;
   font-size: 15px;
 }
 
-/* RIGHT SIDE - Big Image */
+/* RIGHT SIDE */
 .faq-right {
-  order: 2; /* Keep image on right */
+  order: 2;
   position: relative;
 }
 
 .content-media {
   position: relative;
   width: 80%;
-  height: 500px; /* Make image even bigger */
+  height: 500px;
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0px 0px rgba(0, 0, 0, 0.15);
@@ -145,4 +147,3 @@
 .dz-media img:hover {
   transform: scale(1.02);
 }
-

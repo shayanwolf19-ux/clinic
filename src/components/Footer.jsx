@@ -1,10 +1,45 @@
 import React from "react";
-import { FaPaperPlane, FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
+import {
+  FaPaperPlane,
+  FaFacebookF,
+  FaTwitter,
+  FaInstagram,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaClock,
+} from "react-icons/fa";
 import "./Footer.css";
 
 const Footer = () => {
   return (
     <footer className="site-footer">
+      {/* ====== Contact Top ====== */}
+      <div className="footer-contact-top">
+        <div className="container">
+          <div className="row contact-row">
+            <div className="col-left">
+              <h3 className="contact-title">Get in touch with us</h3>
+            </div>
+            <div className="col-right contact-info">
+              <div className="info-item">
+                <FaPhoneAlt className="icon" />
+                <a href="tel:+9233348582082">0333 485 82082</a>
+              </div>
+              <div className="info-item">
+                <FaEnvelope className="icon" />
+                <a href="mailto:shayanwolf19@gmail.com">
+                  shayanwolf19@gmail.com
+                </a>
+              </div>
+              <div className="info-item">
+                <FaClock className="icon" />
+                <span>Mon – Sat</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* ====== Footer Head ====== */}
       <div className="footer-head">
         <div className="container">

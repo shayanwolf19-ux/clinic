@@ -116,3 +116,51 @@
 .footer-links a:hover {
   color: #00bcd4;
 }
+/* ===== Contact Top ===== */
+.footer-contact-top {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 20px 0;
+}
+
+.footer-contact-top .contact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-contact-top .contact-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.footer-contact-top .contact-info {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-contact-top .info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.footer-contact-top .info-item a,
+.footer-contact-top .info-item span {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-contact-top .info-item a:hover {
+  color: #00bcd4;
+}
+
+.footer-contact-top .icon {
+  color: #00bcd4;
+  font-size: 16px;
+}

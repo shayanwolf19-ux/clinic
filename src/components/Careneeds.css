@@ -1,10 +1,26 @@
+/* =================== Care Section =================== */
 .care-container {
-  background: #dbdee1d1; /* blue background */
+  position: relative;
+  background-image: url("public/b.dna.jpg"); /* ✅ change path */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Parallax effect */
   color: white;
-  padding: 4rem 2rem;
+  padding: 6rem 2rem;
+  overflow: hidden; /* keeps card inside page */
+}
+
+.care-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 40, 98, 0.6); /* dark overlay */
+  z-index: 0;
 }
 
 .care-grid {
+  position: relative;
+  z-index: 1; /* content above overlay */
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
@@ -13,24 +29,67 @@
   align-items: center;
 }
 
+/* Left image */
 .care-left {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  
-}
-
-.care-title {
-  font-size: 2rem;
-  font-weight: bold;
+  position: relative;
 }
 
 .care-image {
   width: 100%;
+  height: 450px;
+  object-fit: cover;
   border-radius: 20px;
-  box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
-  mask-position:center;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+}
 
+/* =================== Flying Experience Card =================== */
+.exp-card {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 150px;
+  height: 150px;
+  background: #2563eb;
+  border-radius: 50%; /* ✅ circle */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+  animation: float 4s ease-in-out infinite;
+  z-index: 2;
+}
+
+.exp-widget {
+  text-align: center;
+}
+
+.exp-number {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ffcb05; /* yellow */
+  display: block;
+}
+
+.exp-title {
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+  margin: 0;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+/* =================== Right content =================== */
+.care-title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
 }
 
 .care-cards {
@@ -46,101 +105,34 @@
   border-radius: 20px;
   text-align: center;
   font-weight: 600;
-  box-shadow: 0px 6px 15px rgba(0,0,0,0.1);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  box-shadow: 0px 6px 15px rgba(0,0,0,0.15);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .care-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+  box-shadow: 0px 12px 28px rgba(0,0,0,0.25);
 }
 
 .care-icon {
-  color: #22c55e; /* green tick */
+  color: #22c55e;
   width: 32px;
   height: 32px;
   margin-bottom: 0.5rem;
 }
 
-/* ✅ Responsive for mobile */
+/* Responsive */
 @media (max-width: 768px) {
   .care-grid {
     grid-template-columns: 1fr;
   }
-  .care-cards {
-    grid-template-columns: 1fr;
+  .care-image {
+    height: 300px;
   }
-}
-.exp-card {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.exp-widget {
-  background: #2563eb; /* blue background */
-  color: white;
-  text-align: center;
-  padding: 2rem;
-  border-radius: 20px;
-  box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
-  min-width: 200px;
-}
-
-.exp-number {
-  font-size: 2.5rem;
-  font-weight: bold;
-  display: block;
-  margin-bottom: 0.5rem;
-}
-
-.exp-title {
-  font-size: 1.2rem;
-  line-height: 1.5rem;
-  margin: 0;
-}
-.contact-card {
-  flex: 1 1 220px;
-  max-width: 250px;
-  display: flex;
-  flex-direction: column; /* stack elements top → bottom */
-  align-items: center;
-  justify-content: space-between; /* pushes button to bottom if needed */
-  background: #ffffff;
-  border: 1px solid #e0e0e0;
-  border-radius: 12px;
-  padding: 16px 18px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
-  text-align: center;
-  margin-bottom: 90px;
-}
-
-.contact-card-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
-}
-
-.appointment-btn {
-  margin-top: 12px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.appointment-btn:hover {
-  background: #1e4db7;
+  .exp-card {
+    top: 20px;
+    right: 20px;
+    width: 120px;
+    height: 120px;
+  }
 }

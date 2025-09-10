@@ -1,62 +1,208 @@
+/* ===================== MAIN WRAPPER ===================== */
 .appointment-page {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 40px;
-  min-height: 80px;
-  background: #dcdddf;
-  padding: 25px;
+  align-items: center;
+  padding: 50px 20px;
+  font-family: "Poppins", sans-serif;
+  gap: 30px;
+
+  /* ✅ Background Image */
+  background-image: url("public/b.dna.jpg"); /* change to your image */
+  background-size: cover;   /* cover full page */
+  background-position: center;
+  background-attachment: fixed; /* makes it stay while scrolling */
 }
 
+/* ===================== LEFT SIDE (Card / Image) ===================== */
 .doctor-side {
   flex: 1;
+  max-width: 480px;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
-.doctor-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+/* Card inside left side */
+.info-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  max-width: 360px;
+  text-align: left;
 }
 
-.form-side {
-  flex: 1;
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+.info-card h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #0f2862;
 }
 
-.appointment-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.appointment-form input,
-.appointment-form textarea {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-}
-
-.appointment-form textarea {
-  resize: none;
-  height: 60px;
+.info-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #121212;
+  margin-bottom: 20px;
 }
 
 .appointment-btn {
-  background: #2563eb;
-  color: white;
-  padding: 12px;
+  background: #0f2862;
+  color: #7b3aca;
+  padding: 12px 20px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  font-weight: bold;
+  font-size: 15px;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .appointment-btn:hover {
-  background: #1e40af;
+  background: #153b8c;
+  transform: translateY(-2px);
+}
+
+/* Optional doctor image (if you want to keep it somewhere else) */
+.doctor-img {
+  width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+}
+
+/* ===================== FORM SIDE ===================== */
+.form-side {
+  flex: 1.2;
+  background: #adabab82;
+  border-radius: 18px;
+  padding: 40px 50px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.form-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #1c1722;
+  margin-bottom: 8px;
+}
+
+.form-subtitle {
+  font-size: 15px;
+  color: #090909;
+  margin-bottom: 25px;
+}
+
+/* ===================== FORM ELEMENTS ===================== */
+.appointment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group > label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 3px;
+}
+
+/* Grid layouts */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+/* Input fields */
+.form-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+input,
+select,
+textarea {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #d1d9e6;
+  font-size: 15px;
+  background: #f9fbfd;
+  transition: 0.3s ease;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #0f62fe;
+  box-shadow: 0 0 6px rgba(15, 98, 254, 0.25);
+  background: #fff;
+}
+
+/* Floating labels look */
+.field-label {
+  font-size: 12px;
+  color: #0d0e0f;
+  margin-top: 5px;
+}
+
+/* ===================== SUBMIT BUTTON ===================== */
+.form-submit {
+  margin-top: 20px;
+}
+
+.form-submit button {
+  width: 100%;
+  background: #0f62fe;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s ease, transform 0.2s ease;
+}
+
+.form-submit button:hover {
+  background: #0c4edc;
+  transform: translateY(-2px);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 992px) {
+  .appointment-page {
+    flex-direction: column;
+  }
+
+  .form-side {
+    width: 100%;
+    padding: 30px 25px;
+  }
+
+  .doctor-side {
+    max-width: 100%;
+  }
+
+  .info-card {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .appointment-btn {
+    width: 100%;
+  }
 }

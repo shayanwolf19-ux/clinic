@@ -3,12 +3,12 @@ import { FaPhoneAlt, FaArrowRight } from "react-icons/fa";
 import "./Faq.css";
 
 function Faq() {
-  // Open the first item by default (like your HTML "show")
+  // Open the first item by default
   const [activeIndex, setActiveIndex] = useState(0);
 
   const faqs = [
     {
-      q: "How much do you charge for pedicure ?",
+      q: "How much do you charge for pedicure?",
       a: "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its. The point of using Lorem Ipsum is that it has a more-or-less normal distribution",
     },
     {
@@ -16,11 +16,11 @@ function Faq() {
       a: "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its. The point of using Lorem Ipsum is that it has a more-or-less normal distribution",
     },
     {
-      q: "How do i book my appointment ?",
+      q: "How do I book my appointment?",
       a: "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its. The point of using Lorem Ipsum is that it has a more-or-less normal distribution",
     },
     {
-      q: "Can i cancel my appointment ?",
+      q: "Can I cancel my appointment?",
       a: "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its. The point of using Lorem Ipsum is that it has a more-or-less normal distribution",
     },
   ];
@@ -35,8 +35,8 @@ function Faq() {
           <div className="section-head">
             <h2 className="title">Frequently Asked Questions</h2>
             <p>
-              It is a long established fact that a reader will be distracted by the
-              readable content of a page when looking at its layout.
+              It is a long established fact that a reader will be distracted by
+              the readable content of a page when looking at its layout.
             </p>
           </div>
 
@@ -44,7 +44,10 @@ function Faq() {
             {faqs.map((item, i) => {
               const open = activeIndex === i;
               return (
-                <div className={`accordion-item ${open ? "active" : ""}`} key={i}>
+                <div
+                  className={`accordion-item ${open ? "active" : ""}`}
+                  key={i}
+                >
                   <h2 className="accordion-header">
                     <button
                       type="button"
@@ -56,7 +59,8 @@ function Faq() {
                     </button>
                   </h2>
 
-                  <div className={`accordion-collapse collapse ${open ? "show" : ""}`}>
+                  {/* ✅ Always render, just toggle class */}
+                  <div className={`accordion-collapse ${open ? "show" : ""}`}>
                     <div className="accordion-body">{item.a}</div>
                   </div>
                 </div>
@@ -67,34 +71,41 @@ function Faq() {
 
         {/* RIGHT */}
         <div className="faq-right">
-            <div className="content-media">
-                <div className="dz-media">
-                    <img src="public/scopeeeee.png" alt="FAQ Visual" />
-                        </div>
+          <div className="content-media">
+            <div className="dz-media">
+              {/* ✅ Correct image path (from public/) */}
+              <img src="/scopeeeee.png" alt="FAQ Visual" />
+            </div>
 
-            {/* Floating widget + button (overlay on image, bottom-left) */}
+            {/* Floating widget + button */}
             <div className="item1">
               <div className="info-widget">
-                    <div className="widget-media">
-                      <i className="dz-ring">
-                        <FaPhoneAlt />
-                          </i>
-                              </div>
-             <div className="simple-card">
-      <h6 className="card-title">Contact us</h6>
-      <a className="card-link" href="tel:+923348582082">
-        +92 334 8582082
-      </a>
-      <button className="appointment-btn">Book Appointment</button>
-    </div>
-                                    </div>
+                <div className="widget-media">
+                  <i className="dz-ring">
+                    <FaPhoneAlt />
+                  </i>
+                </div>
 
+                <div className="simple-card">
+                  <h6 className="card-title">Contact us</h6>
+                  <a className="card-link" href="tel:+923348582082">
+                    +92 334 8582082
+                  </a>
+                  <a className="appointment-btn" href="/appointment">
+                    Book Appointment
+                  </a>
+                </div>
+              </div>
+
+              {/* Optional second button (keep commented if not needed) */}
+              {/*
               <a className="faq-btn" href="/appointment">
-                  <span className="w-100">Appointment</span>
-                      <span className="right-icon">
-                        <FaArrowRight />
+                <span className="w-100">Appointment</span>
+                <span className="right-icon">
+                  <FaArrowRight />
                 </span>
               </a>
+              */}
             </div>
           </div>
         </div>
